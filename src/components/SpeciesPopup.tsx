@@ -132,7 +132,7 @@ export function SpeciesPopup({
         role="dialog"
         aria-modal="true"
         aria-labelledby="species-popup-title"
-        className="sanctuary-glass pointer-events-auto flex w-[min(410px,calc(100vw-24px))] flex-col rounded-2xl text-[#f4f7f5] shadow-2xl overflow-hidden transition-[max-height] duration-200"
+        className="pointer-events-auto flex w-[min(410px,calc(100vw-24px))] flex-col rounded-2xl border border-white/15 bg-[#101613]/75 text-[#f4f7f5] shadow-2xl overflow-hidden transition-[max-height] duration-200"
         style={{
           maxHeight: isDockCollapsed
             ? 'calc(100vh - 68px)'
@@ -140,7 +140,7 @@ export function SpeciesPopup({
         }}
       >
         {/* Pinned Header */}
-        <div className="relative flex shrink-0 items-start justify-between gap-4 border-b border-white/10 bg-white/[0.02] px-5 py-4">
+        <div className="relative flex shrink-0 items-start justify-between gap-4 border-b border-white/10 bg-[#0d1410]/50 px-5 py-4">
           <div>
             <div className="flex flex-wrap items-center gap-2 text-xs text-[#c4d4cc]">
               <span>{species.biomeLabel}</span>
@@ -149,12 +149,12 @@ export function SpeciesPopup({
             </div>
             <h2
               id="species-popup-title"
-              className="mt-1 font-display text-2xl font-semibold leading-tight text-[#f4f7f5] [text-shadow:0_1px_4px_rgba(0,0,0,0.5)]"
+              className="mt-1 font-display text-2xl font-semibold leading-tight text-[#f4f7f5]"
               style={{ textWrap: 'balance' }}
             >
               {species.commonName}
             </h2>
-            <div className={`mt-2 inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.04] px-2.5 py-1 text-xs font-medium backdrop-blur-sm ${statusMeta.textClass}`}>
+            <div className={`mt-2 inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-[#16201b]/70 px-2.5 py-1 text-xs font-medium ${statusMeta.textClass}`}>
               <StatusIcon className="h-4 w-4 shrink-0" aria-hidden="true" />
               <span>{statusMeta.label}</span>
               <span className="text-white/30" aria-hidden="true">
@@ -169,7 +169,7 @@ export function SpeciesPopup({
             type="button"
             onClick={onClose}
             aria-label="Close species educational guide"
-            className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-white/12 bg-white/[0.04] text-[#dbe5df] transition-all hover:border-white/25 hover:bg-white/[0.12] hover:text-white"
+            className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-white/15 bg-[#18221d]/75 text-[#dbe5df] transition-colors hover:bg-[#223029]/90 hover:text-white"
           >
             <X className="h-4 w-4" aria-hidden="true" />
           </button>
@@ -177,12 +177,12 @@ export function SpeciesPopup({
 
         {/* Scrollable Summary & Details */}
         <div className="sanctuary-scroll flex-1 space-y-4 overflow-y-auto px-5 py-4">
-          <p className="text-sm leading-relaxed text-[#dbe5df] [text-shadow:0_1px_2px_rgba(0,0,0,0.35)]">
+          <p className="text-sm leading-relaxed text-[#dbe5df]">
             {species.summary}
           </p>
 
-          {/* Biological Metrics Table (tabular numerals in frosted card) */}
-          <dl className="sanctuary-glass-card grid grid-cols-2 gap-x-4 gap-y-3 rounded-xl p-3.5 text-xs">
+          {/* Biological Metrics Table (tabular numerals in translucent card) */}
+          <dl className="grid grid-cols-2 gap-x-4 gap-y-3 rounded-xl border border-white/12 bg-[#16201b]/70 p-3.5 text-xs">
             <div>
               <dt className="text-[#a6baa0]">Body Mass</dt>
               <dd className="mt-0.5 font-mono-tabular text-sm font-semibold text-[#f4f7f5]">
@@ -209,8 +209,8 @@ export function SpeciesPopup({
             </div>
           </dl>
 
-          {/* Ecology & Diet (Frosted Card) */}
-          <div className="sanctuary-glass-card space-y-2.5 rounded-xl p-3.5 text-sm">
+          {/* Ecology & Diet (Translucent Card) */}
+          <div className="space-y-2.5 rounded-xl border border-white/12 bg-[#16201b]/70 p-3.5 text-sm">
             <div>
               <h3 className="text-xs font-semibold text-[#a6baa0]">Ecological Role</h3>
               <p className="mt-0.5 text-[#e4ede8]">{species.ecologicalRole}</p>
@@ -225,8 +225,8 @@ export function SpeciesPopup({
             </div>
           </div>
 
-          {/* Interactive Field Facts Carousel (Frosted Card) */}
-          <div className="sanctuary-glass-card rounded-xl p-3.5">
+          {/* Interactive Field Facts Carousel (Translucent Card) */}
+          <div className="rounded-xl border border-white/12 bg-[#16201b]/70 p-3.5">
             <div className="flex items-center justify-between gap-2">
               <h3 className="text-xs font-semibold text-emerald-300">
                 Field Fact {factIndex + 1} of {species.facts.length} · {activeFact.title}
@@ -238,7 +238,7 @@ export function SpeciesPopup({
                     setFactIndex((prev) => (prev - 1 + species.facts.length) % species.facts.length)
                   }
                   aria-label="Previous species fact"
-                  className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-white/12 bg-white/[0.04] text-[#d5e1da] transition-colors hover:bg-white/[0.12] hover:text-white"
+                  className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-white/15 bg-[#18221d]/75 text-[#d5e1da] transition-colors hover:bg-[#223029]/90 hover:text-white"
                 >
                   <ChevronLeft className="h-4 w-4" aria-hidden="true" />
                 </button>
@@ -246,7 +246,7 @@ export function SpeciesPopup({
                   type="button"
                   onClick={() => setFactIndex((prev) => (prev + 1) % species.facts.length)}
                   aria-label="Next species fact"
-                  className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-white/12 bg-white/[0.04] text-[#d5e1da] transition-colors hover:bg-white/[0.12] hover:text-white"
+                  className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-white/15 bg-[#18221d]/75 text-[#d5e1da] transition-colors hover:bg-[#223029]/90 hover:text-white"
                 >
                   <ChevronRight className="h-4 w-4" aria-hidden="true" />
                 </button>
@@ -255,8 +255,8 @@ export function SpeciesPopup({
             <p className="mt-2 text-sm leading-relaxed text-[#dde7e1]">{activeFact.detail}</p>
           </div>
 
-          {/* Vocalization Synthesis Action (Frosted Card) */}
-          <div className="sanctuary-glass-card flex items-center justify-between gap-3 rounded-xl px-3.5 py-3">
+          {/* Vocalization Synthesis Action (Translucent Card) */}
+          <div className="flex items-center justify-between gap-3 rounded-xl border border-white/12 bg-[#16201b]/70 px-3.5 py-3">
             <div className="min-w-0">
               <p className="text-xs font-semibold text-[#f4f7f5]">{species.vocalProfile.label}</p>
               <p className="text-xs text-[#a9bab1] truncate">{species.vocalProfile.description}</p>
@@ -276,10 +276,10 @@ export function SpeciesPopup({
                 });
               }}
               aria-pressed={isPlayingCall}
-              className={`inline-flex min-h-[38px] shrink-0 items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-medium transition-all whitespace-nowrap ${
+              className={`inline-flex min-h-[38px] shrink-0 items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-medium transition-colors whitespace-nowrap ${
                 isPlayingCall
-                  ? 'border-emerald-300 bg-emerald-400 text-[#061811] shadow-[0_0_14px_rgba(52,211,153,0.4)]'
-                  : 'border-emerald-400/50 bg-emerald-500/20 text-emerald-300 hover:bg-emerald-500/30'
+                  ? 'border-emerald-300 bg-emerald-400 text-[#061811]'
+                  : 'border-emerald-400/40 bg-[#1a2922]/80 text-emerald-300 hover:bg-[#22362d]/90'
               }`}
             >
               <Volume2 className="h-3.5 w-3.5" aria-hidden="true" />
@@ -289,13 +289,13 @@ export function SpeciesPopup({
         </div>
 
         {/* Pinned Footer Actions */}
-        <div className="relative flex shrink-0 items-center justify-between gap-2 border-t border-white/10 bg-black/20 px-5 py-3.5">
+        <div className="relative flex shrink-0 items-center justify-between gap-2 border-t border-white/10 bg-[#0d1410]/60 px-5 py-3.5">
           <div className="flex items-center gap-1.5">
             <button
               type="button"
               onClick={() => onNavigateSpecies(-1)}
               aria-label="Visit previous species"
-              className="sanctuary-glass-card inline-flex min-h-[40px] items-center gap-1 rounded-lg px-3 py-2 text-xs font-medium text-[#e0eae4] transition-all hover:text-white"
+              className="inline-flex min-h-[40px] items-center gap-1 rounded-lg border border-white/15 bg-[#18221d]/75 px-3 py-2 text-xs font-medium text-[#e0eae4] transition-colors hover:bg-[#223029]/90 hover:text-white"
             >
               <ChevronLeft className="h-3.5 w-3.5" aria-hidden="true" />
               <span>Previous</span>
@@ -304,7 +304,7 @@ export function SpeciesPopup({
               type="button"
               onClick={() => onNavigateSpecies(1)}
               aria-label="Visit next species"
-              className="sanctuary-glass-card inline-flex min-h-[40px] items-center gap-1 rounded-lg px-3 py-2 text-xs font-medium text-[#e0eae4] transition-all hover:text-white"
+              className="inline-flex min-h-[40px] items-center gap-1 rounded-lg border border-white/15 bg-[#18221d]/75 px-3 py-2 text-xs font-medium text-[#e0eae4] transition-colors hover:bg-[#223029]/90 hover:text-white"
             >
               <span>Next</span>
               <ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -314,7 +314,7 @@ export function SpeciesPopup({
           <button
             type="button"
             onClick={onEnterPhotoMode}
-            className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg bg-emerald-400 px-4 py-2 text-xs font-semibold text-[#061811] shadow-[0_0_16px_rgba(52,211,153,0.3)] transition-colors hover:bg-emerald-300 whitespace-nowrap"
+            className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg bg-emerald-400 px-4 py-2 text-xs font-semibold text-[#061811] transition-colors hover:bg-emerald-300 whitespace-nowrap"
           >
             <Camera className="h-3.5 w-3.5" aria-hidden="true" />
             <span>Photograph</span>

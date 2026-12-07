@@ -382,9 +382,9 @@ export default function App() {
             sidebarOpen ? 'hidden md:flex md:pl-[320px]' : 'flex'
           }`}
         >
-          <div className="sanctuary-glass pointer-events-auto flex flex-wrap items-center gap-3 rounded-2xl px-4 py-2 text-sm shadow-xl">
+          <div className="pointer-events-auto flex flex-wrap items-center gap-3 rounded-xl border border-white/15 bg-[#101613]/75 px-4 py-2 text-sm shadow-xl">
             <div className="min-w-0">
-              <span className="font-display font-semibold text-[#f4f7f5] [text-shadow:0_1px_4px_rgba(0,0,0,0.5)]">
+              <span className="font-display font-semibold text-[#f4f7f5]">
                 {activeBannerSpecies.commonName}
               </span>
               <span className="mx-2 text-[#8ea197]" aria-hidden="true">
@@ -398,7 +398,7 @@ export default function App() {
                 <button
                   type="button"
                   onClick={() => handleOpenGuide(selectedSpecies.id)}
-                  className="inline-flex min-h-[36px] items-center gap-1.5 rounded-lg bg-emerald-400 px-3 py-1.5 text-xs font-semibold text-[#061811] shadow-[0_0_14px_rgba(52,211,153,0.3)] transition-colors hover:bg-emerald-300 whitespace-nowrap"
+                  className="inline-flex min-h-[36px] items-center gap-1.5 rounded-lg bg-emerald-400 px-3 py-1.5 text-xs font-semibold text-[#061811] transition-colors hover:bg-emerald-300 whitespace-nowrap"
                 >
                   <BookOpen className="h-3.5 w-3.5" aria-hidden="true" />
                   <span>Species Facts (I)</span>
@@ -406,7 +406,7 @@ export default function App() {
                 <button
                   type="button"
                   onClick={handleSelectOverview}
-                  className="sanctuary-glass-card inline-flex min-h-[36px] items-center gap-1 rounded-lg px-2.5 py-1.5 text-xs font-medium text-[#dbe5df] transition-colors hover:text-white whitespace-nowrap"
+                  className="inline-flex min-h-[36px] items-center gap-1 rounded-lg border border-white/15 bg-[#18221d]/75 px-2.5 py-1.5 text-xs font-medium text-[#dbe5df] transition-colors hover:bg-[#223029]/90 hover:text-white whitespace-nowrap"
                 >
                   <Compass className="h-3.5 w-3.5" aria-hidden="true" />
                   <span>Overview</span>
