@@ -130,6 +130,9 @@ export default function App() {
   const handleOpenGuide = useCallback((id: string) => {
     const sp = SPECIES_LIST.find((s) => s.id === id);
     if (!sp) return;
+    if (typeof window !== 'undefined' && window.innerWidth < 1024) {
+      setSidebarOpen(false);
+    }
     setSelectedSpeciesId(id);
     setVisitedIds((prev) => {
       const next = new Set(prev);
@@ -379,15 +382,15 @@ export default function App() {
             sidebarOpen ? 'hidden md:flex md:pl-[320px]' : 'flex'
           }`}
         >
-          <div className="pointer-events-auto flex flex-wrap items-center gap-3 rounded-xl border border-white/15 bg-[#101613]/[0.94] px-4 py-2 text-sm shadow-xl">
+          <div className="sanctuary-glass pointer-events-auto flex flex-wrap items-center gap-3 rounded-2xl px-4 py-2 text-sm shadow-xl">
             <div className="min-w-0">
-              <span className="font-display font-semibold text-[#f4f7f5]">
+              <span className="font-display font-semibold text-[#f4f7f5] [text-shadow:0_1px_4px_rgba(0,0,0,0.5)]">
                 {activeBannerSpecies.commonName}
               </span>
               <span className="mx-2 text-[#8ea197]" aria-hidden="true">
                 ·
               </span>
-              <span className="text-xs text-[#b5c4bc]">{activeBannerSpecies.biomeLabel}</span>
+              <span className="text-xs text-[#c6d7ce]">{activeBannerSpecies.biomeLabel}</span>
             </div>
 
             {selectedSpecies && (
@@ -395,7 +398,7 @@ export default function App() {
                 <button
                   type="button"
                   onClick={() => handleOpenGuide(selectedSpecies.id)}
-                  className="inline-flex min-h-[36px] items-center gap-1.5 rounded-lg bg-emerald-400 px-3 py-1.5 text-xs font-semibold text-[#061811] transition-colors hover:bg-emerald-300 whitespace-nowrap"
+                  className="inline-flex min-h-[36px] items-center gap-1.5 rounded-lg bg-emerald-400 px-3 py-1.5 text-xs font-semibold text-[#061811] shadow-[0_0_14px_rgba(52,211,153,0.3)] transition-colors hover:bg-emerald-300 whitespace-nowrap"
                 >
                   <BookOpen className="h-3.5 w-3.5" aria-hidden="true" />
                   <span>Species Facts (I)</span>
@@ -403,7 +406,7 @@ export default function App() {
                 <button
                   type="button"
                   onClick={handleSelectOverview}
-                  className="inline-flex min-h-[36px] items-center gap-1 rounded-lg border border-white/15 bg-[#18211d] px-2.5 py-1.5 text-xs font-medium text-[#dbe5df] hover:bg-[#222f29] whitespace-nowrap"
+                  className="sanctuary-glass-card inline-flex min-h-[36px] items-center gap-1 rounded-lg px-2.5 py-1.5 text-xs font-medium text-[#dbe5df] transition-colors hover:text-white whitespace-nowrap"
                 >
                   <Compass className="h-3.5 w-3.5" aria-hidden="true" />
                   <span>Overview</span>
@@ -447,6 +450,7 @@ export default function App() {
           onEnterPhotoMode={handleEnterPhotoMode}
           onOpenShortcutsHelp={() => setShortcutsOpen(true)}
           sidebarOpen={sidebarOpen}
+          isFactsOpen={Boolean(guideSpecies)}
         />
       )}
 
@@ -457,6 +461,7 @@ export default function App() {
         onPlayCall={handlePlayCall}
         onEnterPhotoMode={handleEnterPhotoMode}
         onNavigateSpecies={handleNavigateGuideSpecies}
+        isDockCollapsed={dockCollapsed}
       />
 
       {/* Wildlife Photo Mode Viewfinder */}

@@ -100,7 +100,7 @@ export function PhotoModeOverlay({
       </div>
 
       {/* Bottom Camera Controls */}
-      <div className="pointer-events-auto mx-auto mb-5 flex w-[min(640px,calc(100vw-24px))] flex-wrap items-center justify-between gap-3 rounded-xl border border-white/15 bg-[#101613]/[0.94] px-4 py-3 text-[#f4f7f5] shadow-2xl">
+      <div className="pointer-events-auto mx-auto mb-5 flex w-[min(640px,calc(100vw-24px))] flex-wrap items-center justify-between gap-3 rounded-xl border border-white/15 bg-[#101613]/75 px-4 py-3 text-[#f4f7f5] shadow-2xl">
         <div className="flex min-w-[190px] flex-1 items-center gap-3">
           <label htmlFor="camera-zoom-slider" className="text-xs font-medium text-[#d8e3dd] whitespace-nowrap">
             Lens <span className="font-mono-tabular text-emerald-300">{focalMm}mm</span>
@@ -191,16 +191,16 @@ export function PhotoAlbumModal({
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-40 flex items-center justify-center bg-black/75 p-4 sm:p-6">
+    <div className="fixed inset-0 z-40 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4 sm:p-6">
       <div
         role="dialog"
         aria-modal="true"
         aria-labelledby="album-dialog-title"
-        className="flex max-h-[88vh] w-full max-w-4xl flex-col rounded-xl border border-white/15 bg-[#101613] text-[#f4f7f5] shadow-2xl"
+        className="sanctuary-glass flex max-h-[88vh] w-full max-w-4xl flex-col rounded-2xl text-[#f4f7f5] shadow-2xl overflow-hidden"
       >
         <div className="flex items-center justify-between border-b border-white/10 px-5 py-4">
           <div>
-            <h2 id="album-dialog-title" className="font-display text-xl font-semibold">
+            <h2 id="album-dialog-title" className="font-display text-xl font-semibold [text-shadow:0_1px_4px_rgba(0,0,0,0.5)]">
               Sanctuary Field Album
             </h2>
             <p className="mt-0.5 text-xs text-[#a9bab1] tabular-nums">
@@ -212,7 +212,7 @@ export function PhotoAlbumModal({
             type="button"
             onClick={onClose}
             aria-label="Close sanctuary field album"
-            className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-white/15 bg-[#18211d] text-[#dbe5df] hover:bg-[#23302a]"
+            className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-white/12 bg-white/[0.04] text-[#dbe5df] transition-all hover:border-white/25 hover:bg-white/[0.12] hover:text-white"
           >
             <X className="h-4 w-4" aria-hidden="true" />
           </button>
@@ -220,7 +220,7 @@ export function PhotoAlbumModal({
 
         <div className="sanctuary-scroll flex-1 overflow-y-auto p-5">
           {photos.length === 0 ? (
-            <div className="flex flex-col items-center justify-center rounded-lg border border-white/10 bg-[#151d19] py-14 px-6 text-center">
+            <div className="sanctuary-glass-card flex flex-col items-center justify-center rounded-xl py-14 px-6 text-center">
               <Camera className="h-8 w-8 text-emerald-400" aria-hidden="true" />
               <h3 className="mt-3 text-base font-semibold text-[#f4f7f5]">
                 No wildlife photographs yet
@@ -234,7 +234,7 @@ export function PhotoAlbumModal({
               {photos.map((photo) => (
                 <article
                   key={photo.id}
-                  className="overflow-hidden rounded-lg border border-white/12 bg-[#161e1a]"
+                  className="sanctuary-glass-card overflow-hidden rounded-xl transition-all"
                 >
                   <img
                     src={photo.dataUrl}
@@ -257,7 +257,7 @@ export function PhotoAlbumModal({
                           .toLowerCase()
                           .replace(/\s+/g, '-')}.png`}
                         aria-label={`Download PNG photograph of ${photo.speciesName}`}
-                        className="inline-flex h-9 items-center gap-1.5 rounded-md bg-emerald-400 px-3 text-xs font-semibold text-[#061811] hover:bg-emerald-300"
+                        className="inline-flex h-9 items-center gap-1.5 rounded-lg bg-emerald-400 px-3 text-xs font-semibold text-[#061811] shadow-[0_0_12px_rgba(52,211,153,0.3)] transition-colors hover:bg-emerald-300"
                       >
                         <Download className="h-3.5 w-3.5" aria-hidden="true" />
                         <span>Save PNG</span>
@@ -266,7 +266,7 @@ export function PhotoAlbumModal({
                         type="button"
                         onClick={() => onDeletePhoto(photo.id)}
                         aria-label={`Delete photograph of ${photo.speciesName}`}
-                        className="inline-flex h-9 w-9 items-center justify-center rounded-md border border-white/12 bg-[#1c2621] text-[#c8d6ce] hover:bg-rose-950 hover:text-rose-200"
+                        className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-white/12 bg-white/[0.04] text-[#c8d6ce] transition-colors hover:bg-rose-950/80 hover:text-rose-200"
                       >
                         <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
                       </button>

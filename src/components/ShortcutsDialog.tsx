@@ -79,7 +79,7 @@ export function ShortcutsDialog({ isOpen, onClose }: ShortcutsDialogProps) {
 
   return (
     <div
-      className="fixed inset-0 z-40 flex items-center justify-center bg-black/75 p-4"
+      className="fixed inset-0 z-40 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4"
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
@@ -89,14 +89,14 @@ export function ShortcutsDialog({ isOpen, onClose }: ShortcutsDialogProps) {
         role="dialog"
         aria-modal="true"
         aria-labelledby="shortcuts-dialog-title"
-        className="flex max-h-[calc(100vh-32px)] w-full max-w-xl flex-col overflow-hidden rounded-xl border border-white/15 bg-[#101613] text-[#f4f7f5] shadow-2xl"
+        className="sanctuary-glass flex max-h-[calc(100vh-32px)] w-full max-w-xl flex-col overflow-hidden rounded-2xl text-[#f4f7f5] shadow-2xl"
       >
         <div className="flex shrink-0 items-center justify-between gap-3 border-b border-white/10 px-5 py-3.5">
           <div className="flex min-w-0 items-center gap-2.5">
             <Keyboard className="h-5 w-5 shrink-0 text-emerald-400" aria-hidden="true" />
             <h2
               id="shortcuts-dialog-title"
-              className="font-display truncate text-lg font-semibold sm:text-xl"
+              className="font-display truncate text-lg font-semibold sm:text-xl [text-shadow:0_1px_4px_rgba(0,0,0,0.5)]"
             >
               Keyboard & Accessibility Guide
             </h2>
@@ -106,7 +106,7 @@ export function ShortcutsDialog({ isOpen, onClose }: ShortcutsDialogProps) {
             type="button"
             onClick={onClose}
             aria-label="Close keyboard and accessibility guide"
-            className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-white/15 bg-[#18211d] text-[#dbe5df] hover:bg-[#23302a]"
+            className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-white/12 bg-white/[0.04] text-[#dbe5df] transition-all hover:border-white/25 hover:bg-white/[0.12] hover:text-white"
           >
             <X className="h-4 w-4" aria-hidden="true" />
           </button>
@@ -116,14 +116,14 @@ export function ShortcutsDialog({ isOpen, onClose }: ShortcutsDialogProps) {
           {SHORTCUT_GROUPS.map((group) => (
             <section key={group.heading}>
               <h3 className="mb-1.5 text-xs font-semibold text-emerald-300">{group.heading}</h3>
-              <ul className="divide-y divide-white/10 rounded-lg border border-white/10 bg-[#151d19]">
+              <ul className="sanctuary-glass-card divide-y divide-white/10 rounded-xl">
                 {group.items.map((item) => (
                   <li
                     key={item.keys}
                     className="flex flex-wrap items-center justify-between gap-2 px-3.5 py-2"
                   >
                     <span className="min-w-0 text-[#dbe5df]">{item.desc}</span>
-                    <kbd className="font-mono-tabular shrink-0 rounded border border-white/15 bg-[#0c110f] px-2 py-0.5 text-xs text-emerald-300">
+                    <kbd className="font-mono-tabular shrink-0 rounded border border-white/15 bg-white/[0.08] px-2 py-0.5 text-xs text-emerald-300">
                       {item.keys}
                     </kbd>
                   </li>

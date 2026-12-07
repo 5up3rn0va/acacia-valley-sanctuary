@@ -67,10 +67,10 @@ export function SanctuarySidebar({
           onClick={onToggleOpen}
           aria-expanded={false}
           aria-controls="sanctuary-sidebar"
-          className="inline-flex min-h-[42px] items-center gap-2.5 rounded-lg border border-white/15 bg-[#101613]/[0.94] px-3.5 py-2 text-sm font-medium text-[#f4f7f5] shadow-lg transition-colors hover:bg-[#1a2420]"
+          className="sanctuary-glass inline-flex min-h-[44px] items-center gap-2.5 rounded-xl px-4 py-2.5 text-sm font-medium text-[#f4f7f5] transition-all hover:border-white/30 hover:bg-white/[0.08] hover:shadow-[0_16px_40px_rgba(0,0,0,0.4),inset_0_1px_1px_0_rgba(255,255,255,0.3)]"
         >
           <PanelLeftOpen className="h-4 w-4 text-emerald-400" aria-hidden="true" />
-          <span className="whitespace-nowrap">Sanctuary Directory</span>
+          <span className="whitespace-nowrap font-medium">Sanctuary Directory</span>
         </button>
       </div>
     );
@@ -80,15 +80,21 @@ export function SanctuarySidebar({
     <aside
       id="sanctuary-sidebar"
       aria-label="Sanctuary navigation and wildlife directory"
-      className="fixed top-3 bottom-3 left-3 z-20 flex w-[min(296px,calc(100vw-24px))] flex-col rounded-xl border border-white/14 bg-[#101613]/[0.94] text-[#f4f7f5] shadow-2xl pointer-events-auto"
+      className="sanctuary-glass fixed top-3 bottom-3 left-3 z-20 flex w-[min(296px,calc(100vw-24px))] flex-col rounded-2xl text-[#f4f7f5] pointer-events-auto overflow-hidden"
     >
       {/* Header */}
-      <div className="flex items-start justify-between gap-3 border-b border-white/10 px-4 py-3.5">
+      <div className="relative flex items-start justify-between gap-3 border-b border-white/10 px-4 py-3.5">
         <div className="min-w-0">
-          <h1 className="font-display text-lg font-semibold leading-tight tracking-tight text-[#f4f7f5]">
-            Acacia Valley
-          </h1>
-          <p className="mt-0.5 text-xs text-[#b5c4bc] tabular-nums">
+          <div className="flex items-center gap-2">
+            <span
+              className="inline-block h-2 w-2 rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399]"
+              aria-hidden="true"
+            />
+            <h1 className="font-display text-lg font-semibold leading-tight tracking-tight text-[#f4f7f5] [text-shadow:0_1px_4px_rgba(0,0,0,0.5)]">
+              Acacia Valley
+            </h1>
+          </div>
+          <p className="mt-1 text-xs text-[#dbe5df] tabular-nums [text-shadow:0_1px_3px_rgba(0,0,0,0.4)]">
             {visitedIds.size} of {SPECIES_LIST.length} species observed
           </p>
         </div>
@@ -99,7 +105,7 @@ export function SanctuarySidebar({
           aria-controls="sanctuary-sidebar"
           aria-label="Collapse sanctuary directory sidebar"
           title="Collapse sidebar ([)"
-          className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-white/12 bg-[#18211d] text-[#dbe5df] transition-colors hover:bg-[#222f29] hover:text-white"
+          className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-white/12 bg-white/[0.04] text-[#dbe5df] transition-all hover:border-white/25 hover:bg-white/[0.12] hover:text-white"
         >
           <PanelLeftClose className="h-4 w-4" aria-hidden="true" />
         </button>
@@ -111,19 +117,24 @@ export function SanctuarySidebar({
           type="button"
           onClick={onSelectOverview}
           aria-pressed={selectedSpeciesId === null}
-          className={`inline-flex min-h-[40px] items-center justify-center gap-1.5 rounded-lg border px-2.5 py-2 text-xs font-medium transition-colors whitespace-nowrap ${
+          className={`inline-flex min-h-[40px] items-center justify-center gap-1.5 rounded-lg border px-2.5 py-2 text-xs transition-all whitespace-nowrap ${
             selectedSpeciesId === null
-              ? 'border-emerald-400/60 bg-emerald-400 text-[#071912]'
-              : 'border-white/12 bg-[#161f1b] text-[#e1ebe5] hover:bg-[#1e2a25]'
+              ? 'border-emerald-400/70 bg-emerald-500/20 text-emerald-200 shadow-[0_0_16px_rgba(52,211,153,0.2),inset_0_1px_1px_rgba(255,255,255,0.25)] font-semibold backdrop-blur-sm'
+              : 'sanctuary-glass-card text-[#e1ebe5]'
           }`}
         >
-          <Compass className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+          <Compass
+            className={`h-3.5 w-3.5 shrink-0 ${
+              selectedSpeciesId === null ? 'text-emerald-300' : 'text-[#a9baa0]'
+            }`}
+            aria-hidden="true"
+          />
           <span>Overview</span>
         </button>
         <button
           type="button"
           onClick={onOpenAlbum}
-          className="inline-flex min-h-[40px] items-center justify-center gap-1.5 rounded-lg border border-white/12 bg-[#161f1b] px-2.5 py-2 text-xs font-medium text-[#e1ebe5] transition-colors hover:bg-[#1e2a25] whitespace-nowrap"
+          className="sanctuary-glass-card inline-flex min-h-[40px] items-center justify-center gap-1.5 rounded-lg px-2.5 py-2 text-xs font-medium text-[#e1ebe5] transition-all whitespace-nowrap"
         >
           <Camera className="h-3.5 w-3.5 shrink-0 text-emerald-400" aria-hidden="true" />
           <span className="tabular-nums">Album ({photoCount})</span>
@@ -149,10 +160,10 @@ export function SanctuarySidebar({
             return (
               <li key={species.id} className="group">
                 <div
-                  className={`flex items-stretch rounded-lg border transition-colors ${
+                  className={`flex items-stretch rounded-xl border transition-all duration-150 ${
                     isSelected
-                      ? 'border-emerald-400/70 bg-[#1a2822]'
-                      : 'border-white/10 bg-[#141c18] hover:border-white/22 hover:bg-[#19231e]'
+                      ? 'border-emerald-400/70 bg-emerald-500/[0.18] shadow-[0_4px_20px_-2px_rgba(16,185,129,0.25),inset_0_1px_0_0_rgba(255,255,255,0.22)]'
+                      : 'sanctuary-glass-card'
                   }`}
                 >
                   <button
@@ -160,7 +171,7 @@ export function SanctuarySidebar({
                     data-species-item="true"
                     onClick={() => onSelectSpecies(species.id)}
                     aria-current={isSelected ? 'location' : undefined}
-                    className="flex min-h-[54px] flex-1 flex-col justify-center px-3 py-2 text-left focus-visible:rounded-l-lg"
+                    className="flex min-h-[54px] flex-1 flex-col justify-center px-3 py-2 text-left focus-visible:rounded-l-xl"
                   >
                     <div className="flex items-center justify-between gap-2">
                       <span className="text-sm font-semibold text-[#f4f7f5] leading-snug">
@@ -183,7 +194,7 @@ export function SanctuarySidebar({
                       {isPhotographed && (
                         <>
                           <span aria-hidden="true">·</span>
-                          <span className="text-emerald-300">Photographed</span>
+                          <span className="text-emerald-300 font-medium">Photographed</span>
                         </>
                       )}
                     </div>
@@ -194,7 +205,7 @@ export function SanctuarySidebar({
                     onClick={() => onOpenSpeciesGuide(species.id)}
                     aria-label={`Open educational guide for ${species.commonName}`}
                     title={`Species facts: ${species.commonName}`}
-                    className="flex w-10 shrink-0 items-center justify-center border-l border-white/10 text-[#b7c7be] transition-colors hover:bg-[#22312a] hover:text-emerald-300 focus-visible:rounded-r-lg"
+                    className="flex w-10 shrink-0 items-center justify-center border-l border-white/10 text-[#b7c7be] transition-colors hover:bg-white/[0.12] hover:text-emerald-300 focus-visible:rounded-r-xl"
                   >
                     <BookOpen className="h-4 w-4" aria-hidden="true" />
                   </button>
@@ -206,11 +217,21 @@ export function SanctuarySidebar({
       </nav>
 
       {/* Keyboard Navigation Hint Footer */}
-      <div className="border-t border-white/10 px-4 py-2.5 text-xs text-[#a4b5ac]">
+      <div className="border-t border-white/10 px-4 py-2.5 text-xs text-[#b8c9c0]">
         <p className="leading-relaxed">
-          Keys <span className="font-mono-tabular text-[#e2ece6]">1–8</span> visit animals ·{' '}
-          <span className="font-mono-tabular text-[#e2ece6]">I</span> facts ·{' '}
-          <span className="font-mono-tabular text-[#e2ece6]">P</span> photo mode
+          Keys{' '}
+          <span className="font-mono-tabular rounded border border-white/10 bg-white/[0.08] px-1.5 py-0.5 text-[#e2ece6]">
+            1–8
+          </span>{' '}
+          visit animals ·{' '}
+          <span className="font-mono-tabular rounded border border-white/10 bg-white/[0.08] px-1.5 py-0.5 text-[#e2ece6]">
+            I
+          </span>{' '}
+          facts ·{' '}
+          <span className="font-mono-tabular rounded border border-white/10 bg-white/[0.08] px-1.5 py-0.5 text-[#e2ece6]">
+            P
+          </span>{' '}
+          photo mode
         </p>
       </div>
     </aside>

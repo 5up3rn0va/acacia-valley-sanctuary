@@ -26,6 +26,7 @@ interface BottomControlDockProps {
   onEnterPhotoMode: () => void;
   onOpenShortcutsHelp: () => void;
   sidebarOpen: boolean;
+  isFactsOpen?: boolean;
 }
 
 const TIME_PRESETS = [
@@ -47,14 +48,21 @@ export function BottomControlDock({
   onEnterPhotoMode,
   onOpenShortcutsHelp,
   sidebarOpen,
+  isFactsOpen = false,
 }: BottomControlDockProps) {
   const phaseLabel = getDayPhaseLabel(timeOfDay);
   const formattedTime = formatTimeOfDay(timeOfDay);
 
-  // On md+ (>=768px) shift right of the 308px sidebar (12px gap); on <md hide dock while sidebar drawer is open
-  const layoutShiftClass = sidebarOpen
-    ? 'hidden md:flex md:pl-[320px] md:pr-3'
-    : 'flex px-3';
+  // On md+ shift to clear the sidebar (left 320px) and facts card (right 430px on xl+)
+  // On <md hide dock while sidebar or facts card drawer is open
+  let layoutShiftClass = 'flex px-3';
+  if (sidebarOpen && isFactsOpen) {
+    layoutShiftClass = 'hidden md:flex md:pl-[320px] xl:pr-[430px]';
+  } else if (sidebarOpen) {
+    layoutShiftClass = 'hidden md:flex md:pl-[320px] md:pr-3';
+  } else if (isFactsOpen) {
+    layoutShiftClass = 'hidden md:flex xl:pr-[430px]';
+  }
 
   return (
     <div
@@ -66,7 +74,7 @@ export function BottomControlDock({
         onClick={onToggleCollapse}
         aria-expanded={!isCollapsed}
         aria-controls="sanctuary-control-dock"
-        className="pointer-events-auto mb-1.5 inline-flex min-h-[34px] items-center gap-1.5 rounded-t-lg border border-white/15 bg-[#101613]/[0.94] px-3 py-1 text-xs font-medium text-[#dbe5df] shadow-md transition-colors hover:bg-[#1a2420] hover:text-white"
+        className="pointer-events-auto mb-1.5 inline-flex min-h-[34px] items-center gap-1.5 rounded-t-lg border border-white/15 bg-[#101613]/75 px-3 py-1 text-xs font-medium text-[#dbe5df] shadow-md transition-colors hover:bg-[#1a2420]/90 hover:text-white"
       >
         {isCollapsed ? (
           <>
@@ -85,7 +93,7 @@ export function BottomControlDock({
         <section
           id="sanctuary-control-dock"
           aria-label="Day-night cycle, soundscape, and photo mode controls"
-          className="pointer-events-auto flex w-full max-w-[820px] flex-wrap items-center justify-between gap-2.5 rounded-xl border border-white/14 bg-[#101613]/[0.94] px-3.5 py-2.5 text-[#f4f7f5] shadow-2xl"
+          className="pointer-events-auto flex w-full max-w-[820px] flex-wrap items-center justify-between gap-2.5 rounded-xl border border-white/14 bg-[#101613]/75 px-3.5 py-2.5 text-[#f4f7f5] shadow-2xl"
         >
           {/* Day-Night Cycle Time Scrubber */}
           <div className="flex min-w-[210px] flex-1 items-center gap-2.5">
@@ -95,7 +103,7 @@ export function BottomControlDock({
               aria-pressed={isCyclePlaying}
               aria-label={isCyclePlaying ? 'Pause day-night cycle' : 'Play day-night cycle'}
               title={isCyclePlaying ? 'Pause time progression (T)' : 'Play time progression (T)'}
-              className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-white/15 bg-[#18221d] text-emerald-400 transition-colors hover:bg-[#223029]"
+              className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-white/15 bg-[#18221d]/75 text-emerald-400 transition-colors hover:bg-[#223029]/90"
             >
               {isCyclePlaying ? (
                 <Pause className="h-4 w-4" aria-hidden="true" />
@@ -132,7 +140,7 @@ export function BottomControlDock({
           <div
             role="group"
             aria-label="Time of day presets"
-            className="hidden sm:flex items-center gap-1 rounded-lg bg-[#0b100e] p-1"
+            className="hidden sm:flex items-center gap-1 rounded-lg border border-white/10 bg-[#0b100e]/65 p-1"
           >
             {TIME_PRESETS.map((preset) => {
               const Icon = preset.icon;
@@ -144,7 +152,7 @@ export function BottomControlDock({
                   onClick={() => onChangeTimeOfDay(preset.hours)}
                   className={`inline-flex min-h-[34px] items-center gap-1 rounded-md px-2.5 py-1 text-xs font-medium transition-colors whitespace-nowrap ${
                     isNear
-                      ? 'bg-[#212e28] text-[#f4f7f5]'
+                      ? 'border border-emerald-400/30 bg-[#212e28]/90 text-[#f4f7f5]'
                       : 'text-[#a8b9b0] hover:text-[#f4f7f5]'
                   }`}
                 >
@@ -165,8 +173,8 @@ export function BottomControlDock({
               title="Toggle procedural savanna soundscape"
               className={`inline-flex h-10 w-10 items-center justify-center rounded-lg border transition-colors ${
                 isAudioEnabled
-                  ? 'border-emerald-400/50 bg-[#1b2b23] text-emerald-300'
-                  : 'border-white/15 bg-[#17201c] text-[#c8d6ce] hover:bg-[#212d27]'
+                  ? 'border-emerald-400/50 bg-[#1b2b23]/80 text-emerald-300'
+                  : 'border-white/15 bg-[#17201c]/75 text-[#c8d6ce] hover:bg-[#212d27]/90'
               }`}
             >
               {isAudioEnabled ? (
@@ -181,7 +189,7 @@ export function BottomControlDock({
               onClick={onOpenShortcutsHelp}
               aria-label="Keyboard controls and accessibility guide"
               title="Keyboard & accessibility guide (?)"
-              className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-white/15 bg-[#17201c] text-[#c8d6ce] transition-colors hover:bg-[#212d27] hover:text-white"
+              className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-white/15 bg-[#17201c]/75 text-[#c8d6ce] transition-colors hover:bg-[#212d27]/90 hover:text-white"
             >
               <HelpCircle className="h-4 w-4" aria-hidden="true" />
             </button>
